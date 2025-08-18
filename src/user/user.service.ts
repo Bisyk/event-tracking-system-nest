@@ -56,7 +56,7 @@ export class UserService {
     );
 
     if (!isValid) {
-      throw new BadRequestException('You entred wrong password');
+      throw new BadRequestException('You entered wrong password');
     }
 
     return { message: 'User logged in' };
