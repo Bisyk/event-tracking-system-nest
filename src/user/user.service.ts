@@ -36,7 +36,9 @@ export class UserService {
       password: hashedPassword,
     });
 
-    return user.id;
+    return {
+      message: `User with id: ${user.id} created`,
+    };
   }
 
   async login(createUserDto: CreateUserDto) {
