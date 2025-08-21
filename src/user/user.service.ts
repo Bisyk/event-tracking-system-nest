@@ -40,7 +40,7 @@ export class UserService {
   }
 
   async getByEmail(email: string) {
-    let user = await this.userRepository.findOne({
+    const user = await this.userRepository.findOne({
       where: {
         email,
       },
