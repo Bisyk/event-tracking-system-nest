@@ -9,5 +9,6 @@ import { CryptoModule } from 'src/common/services/crypto/crypto.module';
   imports: [TypeOrmModule.forFeature([User]), CryptoModule],
   controllers: [UserController],
   providers: [UserService],
+  exports: [UserService],
 })
 export class UserModule {}

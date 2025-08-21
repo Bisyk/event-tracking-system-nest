@@ -36,31 +36,16 @@ export class UserService {
       password: hashedPassword,
     });
 
-    return {
-      message: `User with id: ${user.id} created`,
-    };
+    return user;
   }
 
-  async login(createUserDto: CreateUserDto) {
-    const user = await this.userRepository.findOne({
+  async getByEmail(email: string) {
+    let user = await this.userRepository.findOne({
       where: {
-        email: createUserDto.email,
+        email,
       },
     });
 
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
-
-    const isValid = await this.cryptoService.verifyPassword(
-      createUserDto.password,
-      user.password,
-    );
-
-    if (!isValid) {
-      throw new BadRequestException('You entered wrong password');
-    }
-
-    return { message: 'User logged in' };
+    return user;
   }
 }
