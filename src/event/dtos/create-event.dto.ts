@@ -4,9 +4,6 @@ export class CreateEventDto {
   @IsNotEmpty()
   name: string;
 
-  @IsNotEmpty()
-  projectId: string;
-
   @IsOptional()
   properties: object;
 }

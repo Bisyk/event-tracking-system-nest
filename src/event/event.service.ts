@@ -13,10 +13,9 @@ export class EventService {
     private projectService: ProjectService,
   ) {}
 
-  async create(createEventDto: CreateEventDto) {
-    const isProjectExists = await this.projectService.isProjectExists(
-      createEventDto.projectId,
-    );
+  async create(projectId: string, createEventDto: CreateEventDto) {
+    const isProjectExists =
+      await this.projectService.isProjectExists(projectId);
 
     if (!isProjectExists) {
       throw new BadRequestException(
