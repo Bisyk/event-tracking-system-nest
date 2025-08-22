@@ -6,7 +6,10 @@ import { User } from './entities/user.entity';
 import { CryptoModule } from 'src/common/services/crypto/crypto.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User]), CryptoModule],
+  imports: [
+    TypeOrmModule.forFeature([User], 'postgresConnection'),
+    CryptoModule,
+  ],
   controllers: [UserController],
   providers: [UserService],
   exports: [UserService],

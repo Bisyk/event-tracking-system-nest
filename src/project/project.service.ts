@@ -11,7 +11,7 @@ import { CreateProjectDto } from './dto/create-project.dto';
 @Injectable()
 export class ProjectService {
   constructor(
-    @InjectRepository(Project)
+    @InjectRepository(Project, 'postgresConnection')
     private projectRepository: Repository<Project>,
   ) {}
   async create(createProjectDto: CreateProjectDto) {
@@ -38,6 +38,16 @@ export class ProjectService {
       where: {
         name: projectName,
         userId,
+      },
+    });
+
+    return !!project;
+  }
+
+  async isProjectExists(projectId: string) {
+    const project = await this.projectRepository.findOne({
+      where: {
+        id: projectId,
       },
     });
 

@@ -1,17 +1,19 @@
 import { Module } from '@nestjs/common';
 import { UserModule } from './user/user.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { DataSource } from 'typeorm';
 import { User } from './user/entities/user.entity';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ProjectModule } from './project/project.module';
 import { Project } from './project/entities/project.entity';
+import { EventModule } from './event/event.module';
+import { Event } from './event/entities/event.entity';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({
+      name: 'postgresConnection',
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
@@ -25,11 +27,24 @@ import { Project } from './project/entities/project.entity';
         entities: [User, Project],
       }),
     }),
+
+    TypeOrmModule.forRootAsync({
+      name: 'mongoConnection',
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        type: 'mongodb',
+        url: configService.get<string>('MONGO_URL'),
+        database: configService.get<string>('MONGO_DB'),
+        useUnifiedTopology: true,
+        synchronize: true,
+        entities: [Event],
+      }),
+    }),
     UserModule,
     AuthModule,
     ProjectModule,
+    EventModule,
   ],
 })
-export class AppModule {
-  constructor(private dataSource: DataSource) {}
-}
+export class AppModule {}

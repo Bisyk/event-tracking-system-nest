@@ -12,7 +12,7 @@ import { CryptoService } from 'src/common/services/crypto/crypto.service';
 @Injectable()
 export class UserService {
   constructor(
-    @InjectRepository(User)
+    @InjectRepository(User, 'postgresConnection')
     private userRepository: Repository<User>,
     private cryptoService: CryptoService,
   ) {}
