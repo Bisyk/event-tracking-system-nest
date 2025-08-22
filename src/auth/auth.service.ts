@@ -42,7 +42,7 @@ export class AuthService {
     );
 
     if (!isPasswordMatch) {
-      throw new BadRequestException("Password is not correct");
+      throw new BadRequestException('Password is not correct');
     }
 
     const payload = { sub: user.id, email: user.email };
