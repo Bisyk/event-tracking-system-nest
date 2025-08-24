@@ -8,6 +8,7 @@ import { ProjectModule } from './project/project.module';
 import { Project } from './project/entities/project.entity';
 import { EventModule } from './event/event.module';
 import { Event } from './event/entities/event.entity';
+import { ApiKey } from './project/entities/apiKey.entity';
 
 @Module({
   imports: [
@@ -24,7 +25,7 @@ import { Event } from './event/entities/event.entity';
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
         synchronize: true,
-        entities: [User, Project],
+        entities: [User, Project, ApiKey],
       }),
     }),
 

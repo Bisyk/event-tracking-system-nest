@@ -7,12 +7,18 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Project } from './entities/project.entity';
 import { Repository } from 'typeorm';
 import { CreateProjectDto } from './dto/create-project.dto';
+import { CryptoService } from 'src/common/services/crypto/crypto.service';
+import { CreateApiKeyDto } from './dto/create-api-key.dto';
+import { ApiKey } from './entities/apiKey.entity';
 
 @Injectable()
 export class ProjectService {
   constructor(
     @InjectRepository(Project, 'postgresConnection')
     private projectRepository: Repository<Project>,
+    @InjectRepository(ApiKey, 'postgresConnection')
+    private apiKeyRepository: Repository<ApiKey>,
+    private cryptoService: CryptoService,
   ) {}
   async create(createProjectDto: CreateProjectDto) {
     const isNameAlreadyExist = await this.isNameAlreadyExist(
@@ -52,5 +58,20 @@ export class ProjectService {
     });
 
     return !!project;
+  }
+
+  async generateApiKey(createApiKeyDto: CreateApiKeyDto) {
+    const apiKey = this.cryptoService.generateApiKey();
+
+    const hashedApiKey = await this.cryptoService.hashValue(apiKey);
+
+    await this.apiKeyRepository.save({
+      ...createApiKeyDto,
+      key: hashedApiKey,
+    });
+
+    return {
+      api_key: apiKey,
+    };
   }
 }

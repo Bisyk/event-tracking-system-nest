@@ -27,7 +27,7 @@ export class UserService {
       throw new BadRequestException('User with this email already exist');
     }
 
-    const hashedPassword = await this.cryptoService.hashPassword(
+    const hashedPassword = await this.cryptoService.hashValue(
       createUserDto.password,
     );
 

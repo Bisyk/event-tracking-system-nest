@@ -4,8 +4,10 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { ApiKey } from './apiKey.entity';
 
 @Entity()
 export class Project {
@@ -24,4 +26,7 @@ export class Project {
 
   @Column()
   userId: string;
+
+  @OneToMany(() => ApiKey, (apiKey) => apiKey.project)
+  apiKeys: ApiKey[];
 }

@@ -36,7 +36,7 @@ export class AuthService {
       throw new UnauthorizedException();
     }
 
-    const isPasswordMatch = await this.cryptoService.verifyPassword(
+    const isPasswordMatch = await this.cryptoService.verifyValue(
       createUserDto.password,
       user.password,
     );
