@@ -8,17 +8,16 @@ import { Project } from './entities/project.entity';
 import { Repository } from 'typeorm';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { CryptoService } from 'src/common/services/crypto/crypto.service';
-import { CreateApiKeyDto } from './dto/create-api-key.dto';
-import { ApiKey } from './entities/apiKey.entity';
+import { CreateApiKeyForProjectDto } from './dto/create-api-key-for-project.dto';
+import { ApiService } from 'src/api/api.service';
 
 @Injectable()
 export class ProjectService {
   constructor(
     @InjectRepository(Project, 'postgresConnection')
     private projectRepository: Repository<Project>,
-    @InjectRepository(ApiKey, 'postgresConnection')
-    private apiKeyRepository: Repository<ApiKey>,
     private cryptoService: CryptoService,
+    private apiService: ApiService,
   ) {}
   async create(createProjectDto: CreateProjectDto) {
     const isNameAlreadyExist = await this.isNameAlreadyExist(
@@ -60,15 +59,15 @@ export class ProjectService {
     return !!project;
   }
 
-  async generateApiKey(createApiKeyDto: CreateApiKeyDto) {
+  async generateApiKey(createApiKeyForProjectDto: CreateApiKeyForProjectDto) {
     const apiKey = this.cryptoService.generateApiKey();
 
     const hashedApiKey = await this.cryptoService.hashValue(apiKey);
 
-    await this.apiKeyRepository.save({
-      ...createApiKeyDto,
-      key: hashedApiKey,
-    });
+    await this.apiService.saveApiKeyForProject(
+      createApiKeyForProjectDto.projectId,
+      hashedApiKey,
+    );
 
     return {
       api_key: apiKey,

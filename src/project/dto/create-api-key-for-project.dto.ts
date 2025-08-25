@@ -1,6 +1,6 @@
 import { IsNotEmpty } from 'class-validator';
 
-export class CreateApiKeyDto {
+export class CreateApiKeyForProjectDto {
   @IsNotEmpty()
   projectId: string;
 }

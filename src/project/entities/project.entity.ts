@@ -7,7 +7,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { ApiKey } from './apiKey.entity';
+import { ApiKey } from '../../api/entities/apiKey.entity';
 
 @Entity()
 export class Project {

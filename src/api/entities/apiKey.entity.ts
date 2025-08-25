@@ -6,7 +6,7 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { Project } from './project.entity';
+import { Project } from '../../project/entities/project.entity';
 
 @Entity()
 export class ApiKey {

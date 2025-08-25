@@ -4,13 +4,13 @@ import { ProjectController } from './project.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Project } from './entities/project.entity';
 import { CryptoModule } from 'src/common/services/crypto/crypto.module';
-import { ApiKey } from './entities/apiKey.entity';
+import { ApiModule } from 'src/api/api.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([Project], 'postgresConnection'),
-    TypeOrmModule.forFeature([ApiKey], 'postgresConnection'),
     CryptoModule,
+    ApiModule,
   ],
   controllers: [ProjectController],
   providers: [ProjectService],
