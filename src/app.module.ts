@@ -11,6 +11,8 @@ import { Event } from './event/entities/event.entity';
 import { ApiKey } from './api/entities/apiKey.entity';
 import { ApiModule } from './api/api.module';
 import { StatsModule } from './stats/stats.module';
+import { CacheModule } from '@nestjs/cache-manager';
+import KeyvRedis from '@keyv/redis';
 
 @Module({
   imports: [
@@ -44,6 +46,17 @@ import { StatsModule } from './stats/stats.module';
         entities: [Event],
       }),
     }),
+
+    CacheModule.registerAsync({
+      // eslint-disable-next-line @typescript-eslint/require-await
+      useFactory: async () => {
+        return {
+          stores: [new KeyvRedis('redis://localhost:6379')],
+          ttl: 1,
+        };
+      },
+    }),
+
     UserModule,
     AuthModule,
     ProjectModule,

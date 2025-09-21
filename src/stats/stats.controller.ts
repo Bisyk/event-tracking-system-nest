@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 import { StatsService } from './stats.service';
 import { ApiGuard } from 'src/api/api.guard';
+import { StatsResponse } from './dto/stats-response.dto';
 
 @Controller({
   path: 'stats',
@@ -11,7 +12,9 @@ export class StatsController {
 
   @UseGuards(ApiGuard)
   @Get(':projectId')
-  async getStats(@Param('projectId') projectId: string) {
+  async getStats(
+    @Param('projectId') projectId: string,
+  ): Promise<StatsResponse> {
     return await this.statsService.getStats(projectId);
   }
 }
