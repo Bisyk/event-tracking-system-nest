@@ -10,6 +10,7 @@ import { EventModule } from './event/event.module';
 import { Event } from './event/entities/event.entity';
 import { ApiKey } from './api/entities/apiKey.entity';
 import { ApiModule } from './api/api.module';
+import { StatsModule } from './stats/stats.module';
 
 @Module({
   imports: [
@@ -48,6 +49,7 @@ import { ApiModule } from './api/api.module';
     ProjectModule,
     EventModule,
     ApiModule,
+    StatsModule,
   ],
 })
 export class AppModule {}

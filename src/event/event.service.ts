@@ -2,14 +2,14 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { CreateEventDto } from './dtos/create-event.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Event } from './entities/event.entity';
-import { Repository } from 'typeorm';
+import { MongoRepository } from 'typeorm';
 import { ProjectService } from 'src/project/project.service';
 
 @Injectable()
 export class EventService {
   constructor(
     @InjectRepository(Event, 'mongoConnection')
-    private eventRepository: Repository<Event>,
+    private eventRepository: MongoRepository<Event>,
     private projectService: ProjectService,
   ) {}
 
@@ -23,7 +23,10 @@ export class EventService {
       );
     }
 
-    const event = await this.eventRepository.save(createEventDto);
+    const event = await this.eventRepository.save({
+      ...createEventDto,
+      projectId,
+    });
 
     return event;
   }
