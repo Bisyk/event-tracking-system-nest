@@ -37,8 +37,21 @@ To use the CLI for sending events to the server, navigate to the `cli` directory
 ```bash
 $ cd cli
 $ npm install
-$ ts-node cli.ts send-event -p <projectId> -n <numberOfEvents> -k <apiKey>
+$ ts-node cli.ts send-event \
+    -p <projectId> \
+    -n <numberOfEvents> \
+    -t <numberOfThreads> \
+    -d <delay> \
+    -k <apiKey>
 ```
+
+**Options:**
+
+- `-p`, `--projectId <projectId>`: The ID of the project to send events to
+- `-n`, `--numberOfEvents <numberOfEvents>`: The number of events to send
+- `-t`, `--numberOfThreads <numberOfThreads>`: The number of threads to use for sending events
+- `-d`, `--delay <delay>`: The delay (in milliseconds) between sending events
+- `-k`, `--apiKey <apiKey>`: The API key to use for authentication
 
 ## Deployment
 
