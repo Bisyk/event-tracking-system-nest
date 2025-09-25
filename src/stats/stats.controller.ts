@@ -1,4 +1,4 @@
-import { Controller, Get, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
 import { StatsService } from './stats.service';
 import { ApiGuard } from 'src/api/api.guard';
 import { StatsResponse } from './dto/stats-response.dto';
@@ -14,7 +14,16 @@ export class StatsController {
   @Get(':projectId')
   async getStats(
     @Param('projectId') projectId: string,
+    @Query('eventNames') eventNames: string,
   ): Promise<StatsResponse> {
-    return await this.statsService.getStats(projectId);
+    if (eventNames) {
+      const eventNamesArr = eventNames.split(',');
+      return await this.statsService.getStatsByEventsType(
+        projectId,
+        eventNamesArr,
+      );
+    }
+
+    return await this.statsService.getTotalStats(projectId);
   }
 }
